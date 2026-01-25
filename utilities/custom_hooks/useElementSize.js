@@ -10,7 +10,7 @@ export default function useElementSize(ref) {
     );
     observer.observe(ref.current);
     return () => observer.disconnect();
-  }, []);
+  }, [ref]);
 
   return size;
 }

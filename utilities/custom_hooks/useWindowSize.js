@@ -1,9 +1,10 @@
-import { useLayoutEffect, useState } from "react";
+import { useState } from "react";
+import useIsomorphicLayoutEffect from "./useIsomorphicLayoutEffect";
 
 export default function useWindowSize() {
   const [size, setSize] = useState({});
 
-  useLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     const handleResize = () =>
       setSize({ width: window.innerWidth, height: window.innerHeight });
     handleResize();

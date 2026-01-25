@@ -1,5 +1,6 @@
 import useWindowSize from "../utilities/custom_hooks/useWindowSize";
-import { useEffect, useLayoutEffect, useRef } from "react";
+import { useEffect, useRef } from "react";
+import useIsomorphicLayoutEffect from "../utilities/custom_hooks/useIsomorphicLayoutEffect";
 import { useRouter } from "next/dist/client/router";
 import MetaHead from "../components/MetaHead";
 import Header from "../components/Header";
@@ -17,7 +18,7 @@ export default function Home() {
   const afterHeaderEl = useRef();
 
   // When returning to this page, set scroll position to the one being used before leaving
-  useLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     if (!isSplitLayout || !router.query.index) return;
 
     let top = elList.current[router.query.index].getBoundingClientRect().top;

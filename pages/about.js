@@ -1,6 +1,7 @@
 import { useRouter } from "next/dist/client/router";
 import useWindowSize from "../utilities/custom_hooks/useWindowSize";
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import useIsomorphicLayoutEffect from "../utilities/custom_hooks/useIsomorphicLayoutEffect";
 import { lerp, ease } from "../utilities/math";
 import { Shake2D } from "../utilities/shake2d";
 import MetaHead from "../components/MetaHead";
@@ -25,7 +26,7 @@ export default function About() {
   const shakeableEl = useRef();
   const aboutSectionRef = useRef();
 
-  useLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     const touchScreen =
       "ontouchstart" in window ||
       navigator.maxTouchPoints > 0 ||
@@ -35,7 +36,7 @@ export default function About() {
     setAnimFinished(touchScreen);
   }, []);
 
-  useLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     if (width && !animFinished) {
       if (fromHome && isSplitLayout) scrollInto();
       else if (fromHome && !isSplitLayout) scrollIntoHorizontal();
