@@ -48,16 +48,25 @@ const Project = forwardRef(({ p, i, priority }, ref) => {
 Project.displayName = "Project";
 export default Project;
 
+import upholdCareers from "../public/project_previews/uphold_careers.jpeg";
 import minesweeper from "../public/project_previews/minesweeper.png";
 import flashcards from "../public/project_previews/notion_flashcards.png";
 import insofrido from "../public/project_previews/insofrido_elites.png";
-import calculator from "../public/project_previews/calculator.png";
 import kendo from "../public/project_previews/kendo_block.png";
 import deltanaut from "../public/project_previews/deltanaut.png";
 import telewarper from "../public/project_previews/telewarper.jpg";
 import particles from "../public/project_previews/particles.png";
 
 export const projectsData = [
+  {
+    name: "UPHOLD/CAREERS",
+    description: "Uphold Talent landing page",
+    externalLink: "https://uphold.com/careers",
+    imgPath: upholdCareers,
+    imgAlt:
+      "Uphold Careers landing page showcasing interactive visuals and motion design",
+    bgColor: "#397b6b",
+  },
   {
     name: "MINESWEEPER",
     description: "The classic minesweeper game",
@@ -69,15 +78,6 @@ export const projectsData = [
     bgColor: "#1a1a1a",
   },
   {
-    name: "NOTION FLASHCARDS",
-    description: "Spaced repetition flashcard app",
-    githubSlug: "https://github.com/tiagodinis/notion-flashcards",
-    externalLink: "https://notion-flashcards.herokuapp.com/",
-    imgPath: flashcards,
-    imgAlt: "A training session of a 'TV Pop Culture Trivia' flashcard set",
-    bgColor: "#8575d0",
-  },
-  {
     name: "INSOFRIDO.COM",
     description: "Written & Interactive poetry site",
     githubSlug: "https://github.com/tiagodinis/insofrido",
@@ -87,14 +87,15 @@ export const projectsData = [
       "An interactive poem where dots animate from a selection of user choices",
     bgColor: "#d1aaac",
   },
+
   {
-    name: "POCKET CALCULATOR",
-    description: "A simple calculator app",
-    githubSlug: "https://github.com/tiagodinis/calculator",
-    externalLink: "https://pocketcalculator.netlify.app/",
-    imgPath: calculator,
-    imgAlt: "An expression example on the calculator",
-    bgColor: "#47414e",
+    name: "NOTION FLASHCARDS",
+    description: "Spaced repetition flashcard app",
+    githubSlug: "https://github.com/tiagodinis/notion-flashcards",
+    externalLink: "https://notion-flashcards.herokuapp.com/",
+    imgPath: flashcards,
+    imgAlt: "A training session of a 'TV Pop Culture Trivia' flashcard set",
+    bgColor: "#8575d0",
   },
   {
     name: "KENDO WARRIORS",
