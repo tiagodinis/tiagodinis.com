@@ -34,47 +34,28 @@ export default function Setup() {
   return (
     <>
       <MetaHead
-        title="Fresh setup — Tiago Dinis"
-        description="Set up my Omarchy machine from a fresh boot."
+        title="Fresh machine setup — Tiago Dinis"
+        description="Fresh machine setup"
       />
       <Page>
-        <Card>
-          <Eyebrow>tiagodinis.com/setup</Eyebrow>
+        <Content>
           <Title>Fresh machine setup</Title>
-          <Intro>
-            Open a terminal, paste the command below, and enter your sudo
-            password once. Everything else is automatic.
-          </Intro>
 
           <CommandRow>
             <Command>{COMMAND}</Command>
             <CopyButton type="button" onClick={copyCommand}>
-              {copied ? "Copied!" : "Copy"}
+              {copied ? "Copied" : "Copy"}
             </CopyButton>
           </CommandRow>
 
-          <Steps>
-            <li>Open the terminal on the fresh Omarchy machine.</li>
-            <li>Paste the command and press Enter.</li>
-            <li>Enter your sudo password once.</li>
-            <li>
-              Sign in to MegaSync once when it opens (MFA), then sync{" "}
-              <code>zettelkasten</code> to <code>~/MEGAsync/zettelkasten</code>.
-            </li>
-          </Steps>
-
-          <FootNote>
-            VS Code is installed and configured by the script. The repo is{" "}
-            <a
-              href="https://github.com/tiagodinis/dotfiles"
-              target="_blank"
-              rel="noreferrer"
-            >
-              tiagodinis/dotfiles
-            </a>
-            .
-          </FootNote>
-        </Card>
+          <RepoLink
+            href="https://github.com/tiagodinis/dotfiles"
+            target="_blank"
+            rel="noreferrer"
+          >
+            github.com/tiagodinis/dotfiles
+          </RepoLink>
+        </Content>
       </Page>
     </>
   );
@@ -82,7 +63,7 @@ export default function Setup() {
 
 const Page = styled.main`
   min-height: 100vh;
-  padding: 48px 24px;
+  padding: 32px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -91,47 +72,25 @@ const Page = styled.main`
   font-family: "Work Sans", sans-serif;
 `;
 
-const Card = styled.section`
+const Content = styled.section`
   width: 100%;
-  max-width: 820px;
-  padding: clamp(24px, 5vw, 56px);
-  border: 1px solid #e3e3e3;
-  border-radius: 12px;
-  background: #fafafa;
-  box-shadow: 0 18px 50px rgba(45, 45, 45, 0.08);
-`;
-
-const Eyebrow = styled.p`
-  margin-bottom: 14px;
-  font-family: "Work Sans", sans-serif;
-  font-size: 13px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: #8b8b8b;
+  max-width: 720px;
 `;
 
 const Title = styled.h1`
-  margin-bottom: 16px;
+  margin-bottom: 24px;
   font-family: "Raleway", sans-serif;
-  font-weight: 700;
+  font-weight: 400;
   font-size: clamp(32px, 5vw, 48px);
   line-height: 1.1;
   color: #4a4a4a;
-`;
-
-const Intro = styled.p`
-  max-width: 620px;
-  margin-bottom: 28px;
-  font-size: 18px;
-  line-height: 1.55;
-  color: #555;
 `;
 
 const CommandRow = styled.div`
   display: flex;
   align-items: stretch;
   gap: 10px;
-  margin-bottom: 28px;
+  margin-bottom: 16px;
 
   @media (max-width: 620px) {
     flex-direction: column;
@@ -143,9 +102,9 @@ const Command = styled.code`
   display: flex;
   align-items: center;
   min-width: 0;
-  padding: 16px 18px;
-  border-radius: 8px;
-  background: #242424;
+  padding: 14px 16px;
+  border-radius: 6px;
+  background: #2d2d2d;
   color: #fafafa;
   font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
   font-size: 14px;
@@ -154,17 +113,16 @@ const Command = styled.code`
 `;
 
 const CopyButton = styled.button`
-  min-width: 92px;
+  min-width: 88px;
   padding: 14px 18px;
   border: 0;
-  border-radius: 8px;
+  border-radius: 6px;
   background: #3b80fe;
   color: #fff;
   font-family: "Work Sans", sans-serif;
   font-weight: 600;
   font-size: 15px;
   cursor: pointer;
-  transition: background 0.2s ease;
 
   &:hover {
     background: #2b6fe8;
@@ -176,38 +134,13 @@ const CopyButton = styled.button`
   }
 `;
 
-const Steps = styled.ol`
-  display: grid;
-  gap: 10px;
-  margin-bottom: 28px;
-  padding-left: 22px;
-  font-size: 16px;
-  line-height: 1.5;
-  color: #4a4a4a;
-
-  code {
-    padding: 2px 5px;
-    border-radius: 4px;
-    background: #ececec;
-    font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
-    font-size: 14px;
-  }
-`;
-
-const FootNote = styled.p`
-  padding-top: 20px;
-  border-top: 1px solid #e7e7e7;
+const RepoLink = styled.a`
   font-size: 14px;
-  line-height: 1.5;
-  color: #777;
+  color: #3b80fe;
+  font-weight: 600;
+  text-decoration: none;
 
-  a {
-    color: #3b80fe;
-    font-weight: 600;
-    text-decoration: none;
-  }
-
-  a:hover {
+  &:hover {
     text-decoration: underline;
   }
 `;
