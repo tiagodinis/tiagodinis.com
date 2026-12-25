@@ -1,11 +1,14 @@
 import Head from "next/head";
 
-export default function MetaHead() {
+export default function MetaHead({
+  title = "Tiago Dinis",
+  description = "Tiago Dinis' personal website.",
+} = {}) {
   return (
     <Head>
-      <title>Tiago Dinis</title>
+      <title>{title}</title>
       <meta name="keywords" content="projects portfolio" />
-      <meta name="description" content="Tiago Dinis' personal website." />
+      <meta name="description" content={description} />
       <meta name="viewport" content="initial-scale=1.0, maximum-scale=1.0" />
 
       <link
